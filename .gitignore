@@ -1,0 +1,14 @@
+# Captured camera images — data, not source
+base_station/images/
+
+# Virtualenvs
+.venv/
+venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+
+# Stray file from an unquoted `pip install anthropic>=0.39.0`
+=*
