@@ -12,3 +12,9 @@ __pycache__/
 
 # Stray file from an unquoted `pip install anthropic>=0.39.0`
 =*
+
+# Plugin dry-run artifacts — data and build logs, not source
+plugin-halow-camera/test-run/
+plugin-halow-camera/images/
+plugin-halow-camera/*.log
+*.jpg

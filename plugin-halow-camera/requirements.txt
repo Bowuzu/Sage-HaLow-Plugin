@@ -1,0 +1,3 @@
+pywaggle[all]
+paho-mqtt<2.0
+piexif

@@ -1,0 +1,8 @@
+.venv/
+test-run/
+images/
+*.jpg
+dryrun.log
+.git/
+__pycache__/
+*.pyc

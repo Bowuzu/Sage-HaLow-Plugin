@@ -1,0 +1,12 @@
+name: "halow-camera-bridge"
+description: "Ingests JPEGs and scene-FSM telemetry from a network of ESP32-S3 HaLow (802.11ah) camera nodes over MQTT and publishes them to Beehive."
+keywords: "halow, 802.11ah, camera, mqtt, esp32, wildlife"
+authors: "Ben Owusu <qwertzyup@gmail.com>"
+collaborators: ""
+funding: ""
+license: "MIT"
+homepage: "https://github.com/Bowuzu/Sage-HaLow-Plugin/blob/main/plugin-halow-camera/README.md"
+source:
+  architectures:
+    - "linux/amd64"
+    - "linux/arm64"
