@@ -76,31 +76,10 @@ every path: single-message upload, 5-chunk QXGA reassembly, a truncated
 `_PARTIAL`, and a `_CLOCKUNSET` node. What is still untested is one continuous
 live run, ESP32 → gateway → broker → plugin → Beehive.
 
-## Measurement gate
-
-Before building an on-device model, measure whether it would pay for itself:
-
-```
-false_trigger_rate = junk shipped ÷ frames shipped
-```
-
-Over the 286 frames collected 2026-07-13 → 2026-07-23:
-**286 / 286 = 100%, with zero real-animal positives.**
-
-Decision: **DEFER**, not GO. Every frame is an indoor bench scene shot while
-exercising the FSM, so the rate is degenerate — a sample with no true positives
-can only ever come out at ~100%, and says nothing about a deployment. The
-threshold for the real call: **≥30% junk** on a representative field sample
-means build the on-device filter; **<30%** means its flash, RAM, and
-missed-animal cost is not worth the airtime saved.
-
-The apparatus is finished and tested (22 cases): hand labeling now, a
-MegaDetector results JSON mapping to the same `verdicts.csv` schema later, both
-joined to the node's per-wake decision log on node + capture timestamp.
 
 ## Not built: the model
 
-The last stage does not exist yet, deliberately. The target class decides the
+The last stage does not exist yet. The target class decides the
 model (animal, smoke, and snow line are different problems with different
 training data and different costs of being wrong), decides what counts as junk
 in the metric above, and decides where inference runs — a small suppressor on
@@ -111,7 +90,7 @@ means optimizing against a number nobody has measured.
 ## Next
 
 1. Deploy at a site with real traffic; let the plugin carry the frames.
-2. Pull `decisions.csv` off the SD card, label the batch with MegaDetector.
+2. Pull `decisions.csv` off the SD card, label the batch with MegaDetector or some other AI identification model.
 3. Re-read the gate for an actual GO / NO-GO.
 4. Validate the energy governor on real battery and solar hardware — it has
    only ever run against a simulated state of charge.
