@@ -56,8 +56,7 @@ five hours ago.
 **Result:** images and telemetry are retrievable from the SAGE data repository.
 
 ```
-https://storage.sagecontinuum.org/api/v1/data/Pluginctl/sage-halow-bridge-latest/
-00004cbb4701cbaf/1785155696000000000-20260727_123456_SYNTHA.jpg
+https://storage.sagecontinuum.org/api/v1/data/Pluginctl/sage-halow-bridge-latest/00004cbb4701cbaf/1785251056000000000-20260728_150416_B43A45A45644.jpg
 ```
 
 _A 2048×1536 QXGA capture from camera node `B43A45A45644`, uploaded by the
