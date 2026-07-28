@@ -60,16 +60,22 @@ https://storage.sagecontinuum.org/api/v1/data/Pluginctl/sage-halow-bridge-latest
 00004cbb4701cbaf/1785155696000000000-20260727_123456_SYNTHA.jpg
 ```
 
-_Uploaded by the plugin from node H03D and stored by Beehive; HTTP 200, 80,979
-bytes. Pod `halow-bridge` in `Running`. Built on
-`waggle/plugin-base:1.1.1-base` (~950 MB, no CUDA) — the `-ml` base unpacks to
-roughly 25 GB and is the known cause of `Pending` pods on this node._
+_A 2048×1536 QXGA capture from camera node `B43A45A45644`, uploaded by the
+plugin from node H03D and stored by Beehive; 80,979 bytes. Opening the object
+requires Sage credentials (an unauthenticated `GET` returns 401), though the
+measurement record itself is public through the query API. Pod `halow-bridge`
+in `Running`. Built on `waggle/plugin-base:1.1.1-base` (~950 MB, no CUDA) — the
+`-ml` base unpacks to roughly 25 GB and is the known cause of `Pending` pods on
+this node._
 
-**Caveat:** the four frames that have crossed the plugin so far came from a
-synthetic MQTT publisher (`SYNTHA`–`SYNTHD`), chosen to exercise all four
-paths: single-message upload, 5-chunk QXGA reassembly, a truncated `_PARTIAL`,
-and a `_CLOCKUNSET` node. The transport is proven; no ESP32 frame has gone
-through it yet. That is the next thing to close.
+**Caveat:** the frames that have crossed the plugin so far are genuine camera
+captures (verified pixel-identical to
+`20260723_220643_B43A45A45644.jpg`), but they were replayed onto the broker by
+a test publisher under the IDs `SYNTHA`–`SYNTHD` rather than published live by
+the ESP32 over HaLow in the same run. The four cases were chosen to exercise
+every path: single-message upload, 5-chunk QXGA reassembly, a truncated
+`_PARTIAL`, and a `_CLOCKUNSET` node. What is still untested is one continuous
+live run, ESP32 → gateway → broker → plugin → Beehive.
 
 ## Measurement gate
 
